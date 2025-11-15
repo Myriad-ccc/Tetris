@@ -1,0 +1,133 @@
+﻿<Window x:Class="Tetris.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Tetris"
+        mc:Ignorable="d"
+        Title="Tetris" Width="1200" Height="900" 
+        MinWidth="600" MinHeight="600"
+        Icon="/Assets/Icon.ico"
+        Foreground="White"
+        FontFamily="VCR OSD Mono" FontSize="28"
+        PreviewKeyDown="Window_PreviewKeyDown"
+        KeyDown="Window_KeyDown"
+        Closed="Window_Closed"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.Background>
+            <ImageBrush ImageSource="/Assets/Background.png"/>
+        </Grid.Background>
+
+        <Viewbox
+            Grid.Row="1"
+            Grid.Column="1"
+            Margin="0,0,0,20">
+            
+            <Canvas x:Name="GameCanvas"
+            Background="#101010"
+            Width="400"
+            Height="820"
+            ClipToBounds="True"
+            Focusable="True"
+            SnapsToDevicePixels="True"
+            RenderOptions.BitmapScalingMode="HighQuality"
+            Loaded="GameCanvas_Loaded"/>
+            
+        </Viewbox>
+
+        <TextBlock x:Name="ScoreText"
+                   Grid.Row="0"
+                   Grid.Column="1"
+                   Text="SCORE:"
+                   FontSize="30"
+                   Margin="0,10"
+                   TextAlignment="Center"/>
+
+        <StackPanel
+            Grid.Row="1"
+            Grid.Column="0"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Top">
+            
+            <TextBlock x:Name="DelayDisplayText"
+           Text="DELAY:"
+           HorizontalAlignment="Center"/>
+        </StackPanel>
+        
+        <StackPanel
+            Grid.Row="1"
+            Grid.Column="0"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Center">
+            <TextBlock Text="Held"
+                       TextAlignment="Center"
+                       Margin="20"
+                       Width="125"/>
+            <Image x:Name="HoldImage"
+                   Margin="20"
+                   Width="125"/>
+        </StackPanel>
+
+        <StackPanel
+            Grid.Row="1"
+            Grid.Column="2"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Center">
+            <TextBlock Text="Next"
+                       TextAlignment="Center"
+                       />
+            <Image x:Name="NextImage"
+                   Margin="20"
+                   Width="125"/>
+        </StackPanel>
+
+        <Grid x:Name="Overlay"
+              Grid.RowSpan="2"
+              Grid.ColumnSpan="3"
+              Background="#CC000000"
+              Visibility="Hidden">
+            <StackPanel
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center">
+                <TextBlock x:Name="OverlayText"
+                           Text="3"
+                           FontSize="48"
+                           TextAlignment="Center"/>
+                <Button x:Name="PlayAgainButton"
+                        Content="Play Again"
+                        Background="LightGreen"
+                        Margin="0,20,0,0"
+                        Padding="5"
+                        Visibility="Hidden"
+                        Click="PlayAgain_Click"/>
+                <Button x:Name="ModeButton"
+                    Content="MODE:"
+                    Background="Transparent"
+                    IsTabStop="False"
+                    BorderThickness="0"
+                    Click="ModeButton_Click">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <ContentPresenter 
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Center"/>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+    </Grid>
+</Window>

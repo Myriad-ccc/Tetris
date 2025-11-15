@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36616.10 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tetris", "Tetris\Tetris.csproj", "{C23F32C6-14E7-4007-B6FA-0F8CFF3DA1EA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C23F32C6-14E7-4007-B6FA-0F8CFF3DA1EA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C23F32C6-14E7-4007-B6FA-0F8CFF3DA1EA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C23F32C6-14E7-4007-B6FA-0F8CFF3DA1EA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C23F32C6-14E7-4007-B6FA-0F8CFF3DA1EA}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {CED83BFA-3651-420F-92BD-AD4B0682A5E4}
+	EndGlobalSection
+EndGlobal
